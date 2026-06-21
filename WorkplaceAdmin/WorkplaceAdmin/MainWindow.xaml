@@ -1,0 +1,68 @@
+﻿<Window x:Class="WorkplaceAdmin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WorkplaceAdmin"
+        Title="Администрирование рабочих мест" Height="450" Width="800"
+        Background="#F5F6F8">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Список рабочих мест" Grid.Column="0" Margin="0,0,10,0" Padding="5">
+            <DataGrid ItemsSource="{Binding Workplaces}" 
+                      SelectedItem="{Binding SelectedWorkplace}" 
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False" 
+                      SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      Background="White">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Кабинет" Binding="{Binding RoomNumber}" Width="80"/>
+                    <DataGridTextColumn Header="Отдел" Binding="{Binding Department}" Width="120"/>
+                    <DataGridTextColumn Header="Сотрудник" Binding="{Binding AssignedEmployee}" Width="150"/>
+                    <DataGridTextColumn Header="Оборудование" Binding="{Binding Equipment}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <GroupBox Header="Управление местом" Grid.Column="1" Padding="10">
+            <StackPanel Grid.IsSharedSizeScope="True">
+                <TextBlock Text="Кабинет:" Margin="0,5,0,2" FontWeight="Bold"/>
+                <TextBox Text="{Binding InputRoom, UpdateSourceTrigger=PropertyChanged}" Padding="4"/>
+
+                <TextBlock Text="Отдел:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox Text="{Binding InputDepartment, UpdateSourceTrigger=PropertyChanged}" Padding="4"/>
+
+                <TextBlock Text="Закрепленный сотрудник:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox Text="{Binding InputEmployee, UpdateSourceTrigger=PropertyChanged}" Padding="4"/>
+
+                <TextBlock Text="Оборудование/Техника:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox Text="{Binding InputEquipment, UpdateSourceTrigger=PropertyChanged}" Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
+                <Button Content="Добавить новое" 
+                        Command="{Binding AddCommand}" 
+                        Margin="0,20,0,5" Padding="6" 
+                        Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="Обновить" 
+                            Command="{Binding UpdateCommand}" 
+                            Grid.Column="0" Margin="0,0,5,0" Padding="6"
+                            Background="#2196F3" Foreground="White"/>
+                    <Button Content="Удалить" 
+                            Command="{Binding DeleteCommand}" 
+                            Grid.Column="1" Margin="5,0,0,0" Padding="6"
+                            Background="#F44336" Foreground="White"/>
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</Window>
